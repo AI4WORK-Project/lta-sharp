@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+APP_ROOT="${SHARP_APP_ROOT:-/app}"
+export PYTHONPATH="${APP_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
+
+cd "$APP_ROOT"
+exec python3 -c 'import sys; sys.argv[0]="generate_trace_from_policy"; from tools.generate_trace_from_policy import main; main()' "$@"

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sharp_building.schema.json",
+  "title": "SHARP Building Input (v1)",
+  "type": "object",
+  "required": [
+    "storeys"
+  ],
+  "properties": {
+    "storeys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/storey"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "point2d": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "point3d": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "room": {
+      "type": "object",
+      "required": [
+        "roomID",
+        "points"
+      ],
+      "properties": {
+        "roomID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/point2d"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "local_origin_X",
+        "local_origin_Y",
+        "size_X",
+        "size_Y"
+      ],
+      "properties": {
+        "local_origin_X": {
+          "type": "number"
+        },
+        "local_origin_Y": {
+          "type": "number"
+        },
+        "size_X": {
+          "type": "number"
+        },
+        "size_Y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "footprint": {
+      "type": "object",
+      "required": [
+        "origin_X",
+        "origin_Y",
+        "angleZ",
+        "size_X",
+        "size_Y"
+      ],
+      "properties": {
+        "origin_X": {
+          "type": "number"
+        },
+        "origin_Y": {
+          "type": "number"
+        },
+        "angleZ": {
+          "type": "number"
+        },
+        "size_X": {
+          "type": "number"
+        },
+        "size_Y": {
+          "type": "number"
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "collisionBox": {
+      "type": "object",
+      "required": [
+        "center",
+        "dimensions",
+        "angleZ"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/point3d"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/point3d"
+        },
+        "angleZ": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "wall": {
+      "type": "object",
+      "required": [
+        "wallID",
+        "footprint"
+      ],
+      "properties": {
+        "wallID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/collisionBox"
+          }
+        },
+        "footprint": {
+          "$ref": "#/$defs/footprint"
+        }
+      },
+      "additionalProperties": true
+    },
+    "storey": {
+      "type": "object",
+      "required": [
+        "id",
+        "rooms",
+        "walls"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room"
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wall"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
