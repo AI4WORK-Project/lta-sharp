@@ -24,156 +24,132 @@ The above figure shows how LTA (SHARP) generates a schedule for the robot and th
 
 We have tested two ways of refining this schedule using feedback from HDT. In the first, LTA (SHARP) uses the times measured in HDT to update its estimates of how long movements and tasks take. In the second, HDT reports that the robot could not perform a task from its assigned working position. LTA (SHARP) then excludes that position for the task when generating the revised schedule.
 
-## Prerequisites
+## Getting Started
 
-- Python 3.10+
-- PRISM installed and reachable via either:
-  - `PRISM_BIN=/absolute/path/to/prism` or
-  - `PRISM_HOME=/absolute/path/to/prism-<ver>` (will use `$PRISM_HOME/bin/prism`)
+### Prerequisites
 
-## Source layout
+- Docker
 
-- `SHARP-Planner/src/api/` - FastAPI application entry point
-- `SHARP-Planner/src/planner/` - SHARP orchestration and runtime configuration
-- `SHARP-Planner/src/tools/` - TTS/PRISM conversion, trace, and simulator export tools
-- `SHARP-Planner/src/restapi/` - API data models
-- `SHARP-Planner/src/static/` - dashboard assets
-- `SHARP-Planner/src/schemas/` - input JSON schemas
+The Docker image includes all the dependencies required to run LTA (SHARP), including a modified version of PRISM in which we have implemented PGVI.
 
-## Run
+### Installation
 
-```
-cd SHARP-Planner/src
-./run.sh
-```
-
-Then open the UI at http://127.0.0.1:8001 and/or the API docs at http://127.0.0.1:8001/docs.
-
-## Docker
-
-This repository includes a self-contained Docker build for the LTA-SHARP planner API.
-The image compiles PRISM from the included `prism/` and `cudd/` source trees, then
-serves the FastAPI app from `SHARP-Planner/src`.
-
-Build from the repository root:
+Open a terminal in the directory containing `sharp-planner.tar.gz` and run the following command.
 
 ```bash
-docker build -t sharp-planner .
+docker load -i sharp-planner.tar.gz
 ```
 
-Run it:
+### Running LTA (SHARP)
+
+Run the following command to start LTA (SHARP).
 
 ```bash
-docker run --rm -p 8001:8001 -v sharp_uploads:/var/lib/sharp/uploads sharp-planner
-```
-
-Useful environment variables:
-
-- `SHARP_PORT` to change the container port (default `8001`)
-- `SHARP_UPLOAD_ROOT` to override artifact storage inside the container
-- `PRISM_JAVAMAXMEM` to change PRISM Java heap (default `8g`)
-
-Then open:
-
-- UI: `http://127.0.0.1:8001`
-- OpenAPI docs: `http://127.0.0.1:8001/docs`
-
-For the 10-task LTA demonstration, use a larger PRISM heap:
-
-```bash
-docker run --rm -p 8001:8001 \
-  -e PRISM_JAVAMAXMEM=32g \
+docker run --rm --platform linux/amd64 -p 8001:8001 \
+  --memory=32g \
+  -e PRISM_JAVAMAXMEM=22g \
   -v sharp_uploads:/var/lib/sharp/uploads \
-  sharp-planner
+  sharp-planner:1.0
 ```
 
-Note: PRISM is not packaged here as a lone jar. The container builds and ships the
-full PRISM runtime under `/opt/sharp/prism`, including launcher scripts, classes, jars,
-and native libraries.
+Once the application has started, the dashboard and the REST API documentation are available at the following addresses.
+
+- [LTA (SHARP) Dashboard](http://127.0.0.1:8001)
+- [REST API documentation](http://127.0.0.1:8001/docs)
 
 ## Submit a planning scenario
 
-In the UI, provide:
-- Description
-- Either upload `building.json` and `tasks.json`, or provide two file paths
-- Optimization objective selector: Minimize time or Minimize energy
+In order to generate a plan using LTA (SHARP), open the [dashboard](http://127.0.0.1:8001) and complete the following steps.
 
-![LTA (SHARP) Dashboard confirming successful validation of building.json and tasklist.json for nine construction tasks](docs/assets/lta-dashboard.jpg)
+1. Enter a description of the planning scenario.
+2. Upload the building layout ([building.json](examples/nine-tasks/building.json)) and the construction task list ([tasklist.json](examples/nine-tasks/tasklist.json)).
+3. Select **Validate JSON & Create Plan**.
 
-![LTA (SHARP) predicts 309.98 seconds for the revised plan in Building B, with seven tasks allocated to Worker1 and TASK001 and TASK007 allocated to KukaPlatform](docs/assets/lta-results.jpg)
+LTA (SHARP) validates the two JSON files and checks their consistency. If the validation is successful, LTA generates a plan that minimises the estimated time required to complete the construction tasks.
 
-### Simple construction example
+![LTA (SHARP) Dashboard](docs/assets/lta-dashboard.jpg)
 
-The [building layout](examples/building.json) describes one room and its north wall. The [task list](examples/tasklist.json) contains one milling task that either the worker or the robot can perform.
+The progress of the planning process can be monitored in the **All Plans** section. Once the plan has been generated, select it to view the predicted completion time and the tasks allocated to the worker and the robot.
 
-With the planner running, upload these two files using the dashboard.
+## Example Application
 
-Example curl:
-```
-curl -X POST http://127.0.0.1:8001/api/plans/ \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "description": "Demo",
-    "json_file": "/abs/path/building.json /abs/path/tasks.json",
-    "metric": "time",
-    "objective": "min"
-  }'
-```
+In this example, we consider a building consisting of three rooms and nine construction tasks to be performed by a human worker (`Worker1`) and a robot (`KukaPlatform`).
 
-Example multipart upload:
-```
-curl -X POST http://127.0.0.1:8001/api/plans/ \
-  -F "description=Demo" \
-  -F "metric=time" \
-  -F "objective=min" \
-  -F "building_file=@/abs/path/building.json" \
-  -F "tasks_file=@/abs/path/tasks.json"
-```
+Consider, for instance, the two milling tasks (`TASK001` and `TASK007`), which can be performed by either the worker or the robot. Also, to demonstrate how the capabilities of the worker and the robot can be specified, the electrical installation and plastering tasks can be performed only by the worker.
+
+Furthermore, as construction tasks can be dependent upon others, we specify their dependencies in `tasklist.json`. For example, the electrical installation (`TASK002`) can only be performed once the milling task (`TASK001`) has been completed.
+
+LTA (SHARP) initially allocates the two milling tasks to the robot and the remaining seven tasks to the worker. The predicted completion time is 306.14 seconds.
 
 ## Outputs
 
-For each planning scenario, SHARP creates a folder next to the tasks JSON: `<tasks_dir>/sharp_<scenario_id>/` containing:
-- `model_generated.prism` - full PRISM MDP
-- `results.json` - evaluated property result and raw PRISM output
-- `grid_building.json`, `tasks_mdp_ready.json` - transformed inputs
-- `trace.csv` (if found) and `trace.json` (converted grid/mm trace)
-- `taskList.with_plan.json` and/or `tts_plan_from_trace.json` (allocation/paths)
-- `tts_simulator_input.json` - simulator-facing task list
-- `pareto/frontier.json` (if Pareto sweep was invoked)
+The generated schedule is stored in `tts_simulator_input.json`. This file specifies the tasks allocated to the worker and the robot, their working positions and the sequence of actions to be performed by each of them.
 
-## TTS simulator interaction
+The generated schedule can be downloaded by selecting **Download simulator input** on the dashboard.
 
-The TTS/DDD simulator is a separate licensed distribution and is not included in
-this repository. SHARP exposes the simulator-facing task list through:
+## Interaction with the Human Digital Twin
 
-```text
-GET /api/plans/{id}/simulator_input
+The Human Digital Twin (HDT) developed by TTS is distributed separately.
+
+In order to evaluate the feasibility of the generated schedule, we use the TTS simulator (DDD). In our example, the robot cannot perform `TASK001` from the working position selected by LTA.
+
+The following steps describe how simulation feedback can be used to revise the schedule.
+
+1. Download the generated schedule and execute it in the simulator with sensor noise disabled.
+2. Open the corresponding plan in the LTA (SHARP) dashboard.
+3. In the **Execution feedback** section, select **Exclude a working position**.
+4. Enter an execution ID and upload `trace.json` and `DDDSimulator.log` from the same simulation.
+5. Select **Apply feedback and replan**.
+
+Following the feedback received from the simulator, LTA excludes the working position (12, 3) for `TASK001` and generates a revised schedule. In this case, LTA allocates `TASK001` to the robot again, this time at working position (12, 2).
+
+As shown below, the predicted completion time for the revised schedule is 309.98 seconds.
+
+![LTA (SHARP) revised task allocation](docs/assets/lta-results.jpg)
+
+When we executed the revised schedule in the simulator, all nine construction tasks were completed successfully.
+
+LTA also provides the means to update the estimated durations of actions using the times measured during simulation. To do so, select **Update action durations** and submit the trace and log from the successful simulation with a new execution ID.
+
+## Q&A
+
+### How can I submit a planning scenario through the REST API?
+
+From the directory containing `building.json` and `tasklist.json`, run the following command.
+
+```bash
+curl -X POST http://127.0.0.1:8001/api/plans/ \
+  -F "description=Nine construction tasks" \
+  -F "metric=time" \
+  -F "objective=min" \
+  -F "building_file=@building.json" \
+  -F "tasks_file=@tasklist.json"
 ```
 
-That endpoint downloads the final `tts_simulator_input.json` file for a
-completed planning scenario. The current LTA demo-specific correction step is
-only intended for the 10-task demonstration scenario.
+The response includes a unique plan ID, which can be used to check the status of the planning request and retrieve the generated schedule.
 
-## Endpoints (OpenAPI tag: LTA)
+The complete REST API documentation is available [here](http://127.0.0.1:8001/docs).
 
-- `POST /api/validate` - validate building and task files
-- `POST /api/plans/` - create a planning scenario
-- `GET /api/plans/` - list planning scenarios
-- `GET /api/plans/{id}` - get a planning scenario
-- `GET /api/plans/{id}/results` - planning results
-- `GET /api/plans/{id}/trace` - JSON execution trace
-- `GET /api/plans/{id}/trace_csv` - CSV execution trace
-- `GET /api/plans/{id}/simulator_input` - JSON input for the TTS simulator
-- `GET /api/plans/{id}/deps` - task dependencies and durations
-- `GET /api/plans/{id}/allocation` - task allocation per agent
-- `GET /api/plans/{id}/timeline` - human/robot task timeline
+### How can I resolve JSON validation errors?
 
-## Notes
+The dashboard displays the errors identified during validation. For instance, if a construction task refers to a wall identifier that cannot be found in `building.json`, LTA reports the corresponding task and wall identifier.
 
-- Ensure `PRISM_BIN` or `PRISM_HOME` is set and executable before running.
+Correct the errors and upload the files again.
 
-## Troubleshooting
+### How can I retrieve the generated schedule through the REST API?
 
-- Missing PRISM: set `PRISM_BIN` or `PRISM_HOME` to a valid PRISM installation.
-- No outputs: confirm building/tasks JSON paths are absolute and readable by the server.
-- Docker build issues: ensure the provided `prism/` and `cudd/` directories are present in the build context.
+Once the plan has been generated, run the following command, replacing `<plan_id>` with the ID returned when submitting the planning scenario.
+
+```bash
+curl "http://127.0.0.1:8001/api/plans/<plan_id>/simulator_input" \
+  -o tts_simulator_input.json
+```
+
+### How can I revise a plan using simulation feedback?
+
+In the **Execution feedback** section of the dashboard, two options are available.
+
+- **Update action durations** - LTA uses the times measured during simulation to update the estimated durations of actions.
+- **Exclude a working position** - LTA excludes a working position from which the robot could not perform a construction task.
+
+In each case, upload the trace and log files generated during the same simulation and select **Apply feedback and replan**.

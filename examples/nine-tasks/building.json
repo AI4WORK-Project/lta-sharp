@@ -1,0 +1,365 @@
+{
+    "storeys": [
+        {
+            "id": "S01",
+            "rooms": [
+                {
+                    "roomID": "R01",
+                    "points": [
+                        {
+                            "x": 0,
+                            "y": 240
+                        },
+                        {
+                            "x": 2120,
+                            "y": 240
+                        },
+                        {
+                            "x": 2120,
+                            "y": 6240
+                        },
+                        {
+                            "x": 0,
+                            "y": 6240
+                        }
+                    ]
+                },
+                {
+                    "roomID": "R02",
+                    "points": [
+                        {
+                            "x": 2120,
+                            "y": 240
+                        },
+                        {
+                            "x": 5195,
+                            "y": 240
+                        },
+                        {
+                            "x": 5195,
+                            "y": 2227
+                        },
+                        {
+                            "x": 8144,
+                            "y": 2227
+                        },
+                        {
+                            "x": 8144,
+                            "y": 240
+                        },
+                        {
+                            "x": 11240,
+                            "y": 240
+                        },
+                        {
+                            "x": 11240,
+                            "y": 6240
+                        },
+                        {
+                            "x": 2120,
+                            "y": 6240
+                        }
+                    ]
+                },
+                {
+                    "roomID": "R03",
+                    "points": [
+                        {
+                            "x": 5195,
+                            "y": 240
+                        },
+                        {
+                            "x": 8144,
+                            "y": 240
+                        },
+                        {
+                            "x": 8144,
+                            "y": 2227
+                        },
+                        {
+                            "x": 5195,
+                            "y": 2227
+                        }
+                    ]
+                }
+            ],
+            "walls": [
+                {
+                    "wallID": "1up96zpdL2YRasUBsiNu$5",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 2120,
+                                "y": 120,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 4240,
+                                "y": 240,
+                                "z": 3000
+                            },
+                            "angleZ": 0
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 0,
+                        "origin_Y": 0,
+                        "angleZ": 0,
+                        "size_X": 4240,
+                        "size_Y": 240
+                    }
+                },
+                {
+                    "wallID": "1ij2otKKf32uBbIRDgnBHD",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 7740,
+                                "y": 215,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 7000,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 0
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 4240,
+                        "origin_Y": 190,
+                        "angleZ": 0,
+                        "size_X": 7000,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "2UbwHgMBz8OuLkiemH_fHN",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 6670,
+                                "y": 2227,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 2900,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 0
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 5220,
+                        "origin_Y": 2202,
+                        "angleZ": 0,
+                        "size_X": 2900,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "0yeiE60QDFWwyDpOhm$3zJ",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 2120,
+                                "y": 6360,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 4240,
+                                "y": 240,
+                                "z": 3000
+                            },
+                            "angleZ": 0
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 0,
+                        "origin_Y": 6240,
+                        "angleZ": 0,
+                        "size_X": 4240,
+                        "size_Y": 240
+                    }
+                },
+                {
+                    "wallID": "1xO$Ak6HX4zhxMn3B4dqnh",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 7740,
+                                "y": 6265,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 7000,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 0
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 4240,
+                        "origin_Y": 6240,
+                        "angleZ": 0,
+                        "size_X": 7000,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "0QFJP8TAv8Th8k15Uh2Y7U",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": -25,
+                                "y": 3240,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 6000,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 0,
+                        "origin_Y": 240,
+                        "angleZ": 90,
+                        "size_X": 6000,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "2hy5qOYun2twhzvnuKtLus",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 2120,
+                                "y": 990,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 1500,
+                                "y": 240,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 2240,
+                        "origin_Y": 240,
+                        "angleZ": 90,
+                        "size_X": 1500,
+                        "size_Y": 240
+                    }
+                },
+                {
+                    "wallID": "1G0ZloPy5E0Q0Ny9r2bW_V",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 5195,
+                                "y": 1246,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 2012,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 5220,
+                        "origin_Y": 240,
+                        "angleZ": 90,
+                        "size_X": 2012,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "0MZ4InwDr4UhV9tGbga4Ed",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 8144,
+                                "y": 1246,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 2012,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 8169,
+                        "origin_Y": 240,
+                        "angleZ": 90,
+                        "size_X": 2012,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "3BHmrNaQ13MewO6S_gqmvq",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 11265,
+                                "y": 3240,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 6000,
+                                "y": 50,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 11290,
+                        "origin_Y": 240,
+                        "angleZ": 90,
+                        "size_X": 6000,
+                        "size_Y": 50
+                    }
+                },
+                {
+                    "wallID": "2zMR1ZME576elt6R_2C6DR",
+                    "collisions": [
+                        {
+                            "center": {
+                                "x": 2120,
+                                "y": 4495,
+                                "z": 1500
+                            },
+                            "dimensions": {
+                                "x": 3490,
+                                "y": 240,
+                                "z": 3000
+                            },
+                            "angleZ": 90
+                        }
+                    ],
+                    "footprint": {
+                        "origin_X": 2240,
+                        "origin_Y": 2750,
+                        "angleZ": 90,
+                        "size_X": 3490,
+                        "size_Y": 240
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,448 @@
+{
+  "tasks": [
+    {
+      "id": "TASK001",
+      "type": "milling",
+      "taskData": {
+        "wallFace": {
+          "wallID": "1up96zpdL2YRasUBsiNu$5",
+          "globalPosition": {
+            "x": 5170,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 90,
+          "width": 2930,
+          "height": 3000
+        },
+        "socket": {
+          "position": {
+            "x": 1917,
+            "y": 565
+          },
+          "number": 2,
+          "direction": 1,
+          "diameter": 65,
+          "distance": 65,
+          "depth": 28
+        },
+        "groove": {
+          "start": {
+            "x": 1917,
+            "y": 500
+          },
+          "end": {
+            "x": 1917,
+            "y": 0
+          },
+          "depth": 20
+        }
+      },
+      "executionData": [
+        {
+          "actor": "KukaPlatform",
+          "tool": "MILLER"
+        },
+        {
+          "actor": "Worker1",
+          "skillLevel": "MEDIUM",
+          "executionTime": 30
+        }
+      ]
+    },
+    {
+      "id": "TASK002",
+      "type": "installing",
+      "taskData": {
+        "wallFace": {
+          "wallID": "1up96zpdL2YRasUBsiNu$5",
+          "globalPosition": {
+            "x": 5170,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 90,
+          "width": 2930,
+          "height": 3000
+        },
+        "position": {
+          "x": 1917,
+          "y": 565
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "HIGH",
+          "executionTime": 10
+        }
+      ]
+    },
+    {
+      "id": "TASK003",
+      "type": "installing",
+      "taskData": {
+        "wallFace": {
+          "wallID": "1up96zpdL2YRasUBsiNu$5",
+          "globalPosition": {
+            "x": 5170,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 90,
+          "width": 2930,
+          "height": 3000
+        },
+        "position": {
+          "x": 1917,
+          "y": 500
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "HIGH",
+          "executionTime": 10
+        }
+      ]
+    },
+    {
+      "id": "TASK004",
+      "type": "plastering",
+      "taskData": {
+        "wallFace": {
+          "wallID": "1up96zpdL2YRasUBsiNu$5",
+          "globalPosition": {
+            "x": 5170,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 90,
+          "width": 2930,
+          "height": 3000
+        },
+        "position": {
+          "x": 1917,
+          "y": 565
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "LOW",
+          "executionTime": 60
+        }
+      ]
+    },
+    {
+      "id": "TASK005",
+      "type": "plastering",
+      "taskData": {
+        "wallFace": {
+          "wallID": "1up96zpdL2YRasUBsiNu$5",
+          "globalPosition": {
+            "x": 5170,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 90,
+          "width": 2930,
+          "height": 3000
+        },
+        "position": {
+          "x": 1917,
+          "y": 500
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "LOW",
+          "executionTime": 60
+        }
+      ]
+    },
+    {
+      "id": "TASK007",
+      "type": "milling",
+      "taskData": {
+        "wallFace": {
+          "wallID": "2zMR1ZME576elt6R_2C6DR",
+          "globalPosition": {
+            "x": 2240,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 0,
+          "width": 6000,
+          "height": 3000
+        },
+        "socket": {
+          "position": {
+            "x": 3000,
+            "y": 565
+          },
+          "number": 2,
+          "direction": 1,
+          "diameter": 65,
+          "distance": 65,
+          "depth": 28
+        },
+        "groove": {
+          "start": {
+            "x": 3000,
+            "y": 500
+          },
+          "end": {
+            "x": 3000,
+            "y": 0
+          },
+          "depth": 20
+        }
+      },
+      "executionData": [
+        {
+          "actor": "KukaPlatform",
+          "tool": "MILLER"
+        },
+        {
+          "actor": "Worker1",
+          "skillLevel": "MEDIUM",
+          "executionTime": 30
+        }
+      ]
+    },
+    {
+      "id": "TASK008",
+      "type": "installing",
+      "taskData": {
+        "wallFace": {
+          "wallID": "2zMR1ZME576elt6R_2C6DR",
+          "globalPosition": {
+            "x": 2240,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 0,
+          "width": 6000,
+          "height": 3000
+        },
+        "position": {
+          "x": 3000,
+          "y": 565
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "HIGH",
+          "executionTime": 10
+        }
+      ]
+    },
+    {
+      "id": "TASK009",
+      "type": "installing",
+      "taskData": {
+        "wallFace": {
+          "wallID": "2zMR1ZME576elt6R_2C6DR",
+          "globalPosition": {
+            "x": 2240,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 0,
+          "width": 6000,
+          "height": 3000
+        },
+        "position": {
+          "x": 3000,
+          "y": 500
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "HIGH",
+          "executionTime": 10
+        }
+      ]
+    },
+    {
+      "id": "TASK010",
+      "type": "plastering",
+      "taskData": {
+        "wallFace": {
+          "wallID": "2zMR1ZME576elt6R_2C6DR",
+          "globalPosition": {
+            "x": 2240,
+            "y": 240,
+            "z": 0
+          },
+          "angleZ": 0,
+          "width": 6000,
+          "height": 3000
+        },
+        "position": {
+          "x": 3000,
+          "y": 565
+        }
+      },
+      "executionData": [
+        {
+          "actor": "Worker1",
+          "skillLevel": "LOW",
+          "executionTime": 60
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "type": "follows",
+      "taskId": "TASK002",
+      "requires": [
+        "TASK001"
+      ]
+    },
+    {
+      "type": "follows",
+      "taskId": "TASK003",
+      "requires": [
+        "TASK002"
+      ]
+    },
+    {
+      "type": "follows",
+      "taskId": "TASK004",
+      "requires": [
+        "TASK002",
+        "TASK003"
+      ]
+    },
+    {
+      "type": "follows",
+      "taskId": "TASK005",
+      "requires": [
+        "TASK004"
+      ]
+    },
+    {
+      "type": "follows",
+      "taskId": "TASK009",
+      "requires": [
+        "TASK007"
+      ]
+    },
+    {
+      "type": "follows",
+      "taskId": "TASK010",
+      "requires": [
+        "TASK008",
+        "TASK009"
+      ]
+    }
+  ],
+  "planning": {
+    "initial_positions_mm": {
+      "a1": [
+        6926.976744186047,
+        5597.142857142857
+      ],
+      "a2": [
+        3267.4418604651164,
+        1740.0
+      ]
+    },
+    "working_positions_mm": {
+      "TASK001": {
+        "a2": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ],
+          [
+            3267.4418604651164,
+            1740.0
+          ]
+        ],
+        "a1": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ]
+        ]
+      },
+      "TASK002": {
+        "a1": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ]
+        ]
+      },
+      "TASK003": {
+        "a1": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ]
+        ]
+      },
+      "TASK004": {
+        "a1": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ]
+        ]
+      },
+      "TASK005": {
+        "a1": [
+          [
+            3269.666666666666,
+            1311.4285714285716
+          ]
+        ]
+      },
+      "TASK007": {
+        "a2": [
+          [
+            3269.666666666667,
+            3025.714285714286
+          ]
+        ],
+        "a1": [
+          [
+            2736.333333333333,
+            3025.714285714286
+          ]
+        ]
+      },
+      "TASK008": {
+        "a1": [
+          [
+            2736.333333333333,
+            3025.714285714286
+          ]
+        ]
+      },
+      "TASK009": {
+        "a1": [
+          [
+            2736.333333333333,
+            3025.714285714286
+          ]
+        ]
+      },
+      "TASK010": {
+        "a1": [
+          [
+            2736.333333333333,
+            3025.714285714286
+          ]
+        ]
+      }
+    }
+  }
+}
