@@ -34,11 +34,13 @@ The Docker image includes all the dependencies required to run LTA (SHARP), incl
 
 ### Installation
 
-Open a terminal in the directory containing `sharp-planner.tar.gz` and run the following command.
+Download [sharp-planner.tar.gz](https://github.com/AI4WORK-Project/lta-sharp/releases/download/v1.0/sharp-planner.tar.gz), open a terminal in the directory containing the downloaded file and run the following command.
 
 ```bash
 docker load -i sharp-planner.tar.gz
 ```
+
+The source code of the modified version of PRISM, including our implementation of PGVI, is available in [prism-pgvi-source.tar.gz](https://github.com/AI4WORK-Project/lta-sharp/releases/download/v1.0/prism-pgvi-source.tar.gz).
 
 ### Running LTA (SHARP)
 
