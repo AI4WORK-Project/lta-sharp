@@ -1,8 +1,0 @@
-#!/bin/sh
-set -eu
-
-APP_ROOT="${SHARP_APP_ROOT:-/app}"
-export PYTHONPATH="${APP_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
-
-cd "$APP_ROOT"
-exec python3 -c 'import sys; sys.argv[0]="transform_tts_to_prism"; from tools.transform_tts_to_prism import main; main()' "$@"

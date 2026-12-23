@@ -1,8 +1,0 @@
-#!/bin/sh
-set -eu
-
-APP_ROOT="${SHARP_APP_ROOT:-/app}"
-export PYTHONPATH="${APP_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
-
-cd "$APP_ROOT"
-exec python3 -c 'import sys; sys.argv[0]="export_prism_trace_to_tts_plan"; from tools.export_prism_trace_to_tts_plan import main; main()' "$@"
