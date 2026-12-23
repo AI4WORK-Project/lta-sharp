@@ -30,7 +30,7 @@ We have tested two ways of refining this schedule using feedback from HDT. In th
 
 - Docker
 
-The Docker image includes all the dependencies required to run LTA (SHARP), including a modified version of PRISM in which we have implemented PGVI.
+The Docker image includes all the dependencies required to run LTA (SHARP), including a modified version of PRISM 4.10.1 supporting PGVI.
 
 ### Installation
 
@@ -40,7 +40,7 @@ Download [sharp-planner.tar.gz](https://github.com/AI4WORK-Project/lta-sharp/rel
 docker load -i sharp-planner.tar.gz
 ```
 
-The source code of the modified version of PRISM, including our implementation of PGVI, is available in [prism-pgvi-source.tar.gz](https://github.com/AI4WORK-Project/lta-sharp/releases/download/v1.0/prism-pgvi-source.tar.gz).
+The source code of the modified version of PRISM, including the implementation of PGVI, is available in [prism-pgvi-source.tar.gz](https://github.com/AI4WORK-Project/lta-sharp/releases/download/v1.0/prism-pgvi-source.tar.gz).
 
 ### Running LTA (SHARP)
 
@@ -71,13 +71,13 @@ LTA (SHARP) validates the two JSON files and checks their consistency. If the va
 
 ![LTA (SHARP) Dashboard](docs/assets/lta-dashboard.jpg)
 
-The progress of the planning process can be monitored in the **All Plans** section. Once the plan has been generated, select it to view the predicted completion time and the tasks allocated to the worker and the robot.
+The user can monitor the progress of each planning request in the **All Plans** section. Once the plan has been generated, select it to view the predicted completion time and the tasks allocated to the worker and the robot.
 
 ## Example Application
 
 In this example, we consider a building consisting of three rooms and nine construction tasks to be performed by a human worker (`Worker1`) and a robot (`KukaPlatform`).
 
-Consider, for instance, the two milling tasks (`TASK001` and `TASK007`), which can be performed by either the worker or the robot. Also, to demonstrate how the capabilities of the worker and the robot can be specified, the electrical installation and plastering tasks can be performed only by the worker.
+Consider, for instance, the two milling tasks (`TASK001` and `TASK007`), which can be performed by either the worker or the robot. The capabilities of the worker and the robot are specified in the `executionData` field of each construction task in `tasklist.json`.
 
 Furthermore, as construction tasks can be dependent upon others, we specify their dependencies in `tasklist.json`. For example, the electrical installation (`TASK002`) can only be performed once the milling task (`TASK001`) has been completed.
 
@@ -93,7 +93,7 @@ The generated schedule can be downloaded by selecting **Download simulator input
 
 The Human Digital Twin (HDT) developed by TTS is distributed separately.
 
-In order to evaluate the feasibility of the generated schedule, we use the TTS simulator (DDD). In our example, the robot cannot perform `TASK001` from the working position selected by LTA.
+In order to evaluate the feasibility of the generated schedule, we use the TTS simulator (DDD). In this example, the robot cannot perform `TASK001` from the working position selected by LTA.
 
 The following steps describe how simulation feedback can be used to revise the schedule.
 
@@ -137,6 +137,16 @@ The complete REST API documentation is available [here](http://127.0.0.1:8001/do
 The dashboard displays the errors identified during validation. For instance, if a construction task refers to a wall identifier that cannot be found in `building.json`, LTA reports the corresponding task and wall identifier.
 
 Correct the errors and upload the files again.
+
+### How can I check the status of a planning request?
+
+Run the following command, replacing `<plan_id>` with the ID returned when submitting the planning scenario.
+
+```bash
+curl "http://127.0.0.1:8001/api/plans/<plan_id>"
+```
+
+The `status` field indicates whether the planning request is `created`, `processing`, `completed` or `failed`.
 
 ### How can I retrieve the generated schedule through the REST API?
 
