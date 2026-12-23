@@ -102,6 +102,12 @@ In the UI, provide:
 
 ![LTA (SHARP) predicts 309.98 seconds for the revised plan in Building B, with seven tasks allocated to Worker1 and TASK001 and TASK007 allocated to KukaPlatform](docs/assets/lta-results.jpg)
 
+### Simple construction example
+
+The [building layout](examples/building.json) describes one room and its north wall. The [task list](examples/tasklist.json) contains one milling task that either the worker or the robot can perform.
+
+With the planner running, upload these two files using the dashboard.
+
 Example curl:
 ```
 curl -X POST http://127.0.0.1:8001/api/plans/ \
