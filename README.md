@@ -1,13 +1,28 @@
-# LTA - SHARP Planner
+# LTA (SHARP) – Construction Pilot
 
-SHARP is the FSE-published planning framework on which this LTA prototype is based. This repository contains an AI4Work/LTA integration
-that transforms TTS building and task JSON files into PRISM probabilistic models for human-robot task planning, and uses a newer planning
-method for policy synthesis in large stochastic models. The FastAPI application provides a web dashboard for submitting planning scenarios
-and obtaining optimal plans.
+## Introduction
 
-![LTA-SHARP dashboard showing planning scenario submission](docs/assets/lta-dashboard.png)
+The Long-Term Adaptation (LTA) component generates and adapts verified plans for teams of humans and robots operating under uncertainty.
 
-![LTA-SHARP planning results showing dependencies, expected time, and human/robot task allocation](docs/assets/lta-results.png)
+In the AI4Work construction pilot, LTA (SHARP) assigns construction tasks to the robot and the worker, determines their execution order and chooses the working positions of the robot. LTA (SHARP) takes as inputs a building model, which describes the layout of the room, and a task list, which specifies where each task takes place, who can perform it and which other tasks must be completed first.
+
+To compute a schedule for the specified planning objective, we use partition-guided value iteration (PGVI), an algorithm we developed and implemented in PRISM. The Human Digital Twin (HDT) component can then simulate the schedule and record the outcome of each task. LTA uses this feedback to revise the schedule.
+
+## Architecture
+
+![Plan generation and adaptation with LTA (SHARP)](docs/assets/lta-architecture.png)
+
+The above figure shows how LTA (SHARP) generates a schedule for the robot and the worker in the construction pilot and how the results of a simulation in HDT can be used to revise that schedule.
+
+- **LTA listener (SHARP REST API).** A request to generate a schedule includes two JSON files, one describing the room and the other the tasks to be performed. The listener stores the files, starts the planner and returns a unique plan ID which can be used to check the status of the request and retrieve the schedule once it is available.
+
+- **Model updater, specification and task encoder.** Once the inputs have been checked, we construct a Markov decision process (MDP). We use the room coordinates in the building model to define a grid of rectangular cells. Each state specifies the cells occupied by the worker and the robot, the direction the robot is facing and which tasks have been completed. For example, if an installation depends on a milling task, the worker can perform the installation only if the milling task is complete and the worker is at one of the allowed working positions.
+
+- **Uncertainty-aware planner.** In order to compute a policy for the MDP, we use PGVI. This allows us to accelerate the computation by grouping together states in which the same tasks have been completed. For example, when the robot moves to another cell, the states before and after the movement belong to the same group. If the value estimates in one group change, PGVI uses the dependencies between groups to decide which ones to update next. The resulting policy determines which action to take in each state according to the specified planning objective.
+
+- **Solution decoder.** Once the policy has been computed, we generate a schedule in the format required by the HDT. We do this by following the actions selected by the policy from the initial state and converting the cells visited by the robot and the worker to coordinates in the room. The resulting JSON file specifies, for each step, the position of each actor and whether it is to move, perform a task or wait.
+
+We have tested two ways of refining this schedule using feedback from HDT. In the first, LTA (SHARP) uses the times measured in HDT to update its estimates of how long movements and tasks take. In the second, HDT reports that the robot could not perform a task from its assigned working position. LTA (SHARP) then excludes that position for the task when generating the revised schedule.
 
 ## Prerequisites
 
@@ -15,12 +30,6 @@ and obtaining optimal plans.
 - PRISM installed and reachable via either:
   - `PRISM_BIN=/absolute/path/to/prism` or
   - `PRISM_HOME=/absolute/path/to/prism-<ver>` (will use `$PRISM_HOME/bin/prism`)
-
-## Background
-
-This repository contains the AI4Work/LTA planner integration built on SHARP. The
-published FSE SHARP artifact is maintained separately at
-`https://github.com/alexEvangelidis/sharp`.
 
 ## Source layout
 
@@ -88,6 +97,10 @@ In the UI, provide:
 - Description
 - Either upload `building.json` and `tasks.json`, or provide two file paths
 - Optimization objective selector: Minimize time or Minimize energy
+
+![LTA (SHARP) Dashboard confirming successful validation of building.json and tasklist.json for nine construction tasks](docs/assets/lta-dashboard.jpg)
+
+![LTA (SHARP) predicts 309.98 seconds for the revised plan in Building B, with seven tasks allocated to Worker1 and TASK001 and TASK007 allocated to KukaPlatform](docs/assets/lta-results.jpg)
 
 Example curl:
 ```
